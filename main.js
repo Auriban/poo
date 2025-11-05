@@ -52,7 +52,7 @@ class Biblioteca{
     mostrarLibros() {
         console.log(`Biblioteca: ${this.nombre}`);
         this.libros.forEach(libro => {
-            console.log(`- ${libro.titulo} (${libro.autor}) → ${libro.getEstado()}`);
+            console.log(`${libro.titulo} (${libro.autor}): ${libro.getEstado()}`);
         });
     }
 
