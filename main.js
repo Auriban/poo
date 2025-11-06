@@ -31,49 +31,5 @@ class Biblioteca{
     buscarPorISBN(isbn){
         return this.libros.find(libro => libro.isbn === isbn); //esto es como el ejercicio del otro dia del id
     }
-    prestarLibro(isbn){
-        let libro = this.buscarPorISBN(isbn);
-            if (libro) {
-                libro.prestar();
-                console.log(`El libro "${libro.titulo}" ha sido prestado.`);
-            } else {
-                console.log("No se encontró el libro con ese ISBN.");
-            }
-    }
-    devolverLibro(isbn) {
-        let libro = this.buscarPorISBN(isbn);
-            if (libro) {
-                libro.devolver();
-                console.log(`El libro "${libro.titulo}" ha sido devuelto.`);
-            } else {
-                console.log("No se encontró el libro con ese ISBN.");
-            }
-    }
-    mostrarLibros() {
-        console.log(`Biblioteca: ${this.nombre}`);
-        this.libros.forEach(libro => {
-            console.log(`${libro.titulo} (${libro.autor}): ${libro.getEstado()}`);
-        });
-    }
-
-
 }
-
-let libro1 = new Libro("Harry Potter", "Jk", "111");
-let libro2 = new Libro("Narnia", "AL", "222");
-let libro3 = new Libro("Don Quijote", "Cervantes", "333");
-
-let biblioteca = new Biblioteca("Municipal");
-
-biblioteca.agregarLibro(libro1);
-biblioteca.agregarLibro(libro2);
-biblioteca.agregarLibro(libro3);
-
-biblioteca.mostrarLibros();
-
-biblioteca.prestarLibro("222");
-biblioteca.mostrarLibros();
-
-biblioteca.devolverLibro("222");
-biblioteca.mostrarLibros();
 
